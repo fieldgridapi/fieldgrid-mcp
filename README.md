@@ -6,7 +6,7 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude Desktop, Cursor, Windsurf, Claude Code, Hermes and any other MCP client direct access to the [FieldGrid Actors on Apify](https://apify.com/fieldgrid): Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. More tools are coming.
 
-- **5 tools**, each backed by a live, pay-per-event Apify Actor. You only pay for the data you get.
+- **6 tools**: 5 backed by live, pay-per-event Apify Actors (you only pay for the data you get) plus a free `apify_usage` budget check.
 - **Hard spend cap on every call**: `maxTotalChargeUsd` defaults to **$0.25** and is enforced by Apify, so an agent cannot run up a bill.
 - **Clean JSON summaries**: every result carries the Actor, item counts, the cap used and the items, trimmed to fit your model's context.
 - **Runs on your own Apify account** with your `APIFY_TOKEN`. No FieldGrid account, no proxy, no middleman. Apify's free plan includes monthly credits to try it.
@@ -28,10 +28,11 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 | `shopify_app_store` | Shopify App Store profiles, pricing plans and merchant reviews | [fieldgrid/shopify-app-store-scraper](https://apify.com/fieldgrid/shopify-app-store-scraper) |
 | `apple_app_store_reviews` | Apple App Store metadata and multi-country customer reviews | [fieldgrid/apple-app-store-reviews](https://apify.com/fieldgrid/apple-app-store-reviews) |
 | `google_play_store` | Google Play app details and reviews | [fieldgrid/google-play-store-scraper](https://apify.com/fieldgrid/google-play-store-scraper) |
+| `apify_usage` | Free, read-only budget check: billing-cycle spend, monthly limit and remaining USD on your Apify account | Apify account limits API (no Actor run, costs nothing) |
 
 More FieldGrid tools (jobs, Y Combinator, Substack, Chrome Web Store, Bluesky, Hacker News) are coming as their Actors go public on the Apify Store. Maintainers can preview them early with `FIELDGRID_INCLUDE_PREVIEW=1`; those Actors are not public yet, so the calls fail for other users.
 
-Every tool also accepts these optional arguments:
+Every Actor tool also accepts these optional arguments (`apify_usage` takes none):
 
 | Argument | Default | Meaning |
 |---|---|---|
@@ -150,7 +151,7 @@ Example: `apple_app_store_reviews` for one app profile plus 200 reviews costs $0
 ## Safety notes
 
 - The token is read from the environment and sent only to `api.apify.com` in an `Authorization` header. It is never put in a URL or logged.
-- Tools are marked as billable (not read-only) so clients can ask for confirmation. Keep the default cap low and raise it deliberately.
+- The Actor tools are marked as billable (not read-only) so clients can ask for confirmation; `apify_usage` is read-only and free, so agents can check remaining budget first. Keep the default cap low and raise it deliberately.
 - Synchronous runs end after 300 seconds. For very large jobs, split the request or run the Actor directly from the Apify console.
 
 ## Troubleshooting

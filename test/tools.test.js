@@ -14,7 +14,8 @@ import {
   runActor,
   resolveDefaultMaxCharge,
 } from '../src/apify.js';
-import { callTool } from '../src/server.js';
+import { callTool, callUsageTool } from '../src/server.js';
+import { USAGE_TOOL, buildUsageRequest, getUsage } from '../src/usage.js';
 
 const BIN = fileURLToPath(new URL('../bin/fieldgrid-mcp.js', import.meta.url));
 const README = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
@@ -272,28 +273,32 @@ function stdioClient(env = {}) {
   return { client, transport };
 }
 
-test('stdio: initialize + tools/list returns the 5 public tools by default (no token needed)', async () => {
+test('stdio: initialize + tools/list returns the 5 public tools plus apify_usage (6) by default (no token needed)', async () => {
   const { client, transport } = stdioClient();
   await client.connect(transport);
   try {
     assert.equal(client.getServerVersion().name, 'fieldgrid-mcp');
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 5);
-    assert.deepEqual(tools.map((t) => t.name).sort(), [...PUBLIC_TOOL_NAMES].sort());
+    assert.equal(tools.length, 6);
+    assert.deepEqual(tools.map((t) => t.name).sort(), [...PUBLIC_TOOL_NAMES, 'apify_usage'].sort());
+    const usage = tools.find((t) => t.name === 'apify_usage');
+    assert.equal(usage.annotations.readOnlyHint, true);
+    assert.equal(usage.annotations.idempotentHint, true);
+    assert.equal(usage.annotations.openWorldHint, true);
   } finally {
     await client.close();
   }
 });
 
-test('stdio: FIELDGRID_INCLUDE_PREVIEW=1 returns all 11 tools', async () => {
+test('stdio: FIELDGRID_INCLUDE_PREVIEW=1 returns all 11 Actor tools plus apify_usage', async () => {
   const { client, transport } = stdioClient({ FIELDGRID_INCLUDE_PREVIEW: '1' });
   await client.connect(transport);
   try {
     assert.equal(client.getServerVersion().name, 'fieldgrid-mcp');
     const { tools } = await client.listTools();
-    assert.equal(tools.length, 11);
-    assert.deepEqual(tools.map((t) => t.name).sort(), Object.keys(EXPECTED).sort());
-    for (const t of tools) {
+    assert.equal(tools.length, 12);
+    assert.deepEqual(tools.map((t) => t.name).sort(), [...Object.keys(EXPECTED), 'apify_usage'].sort());
+    for (const t of tools.filter((x) => x.name !== 'apify_usage')) {
       assert.equal(t.inputSchema.type, 'object');
       assert.ok(t.description && t.inputSchema.properties.maxTotalChargeUsd, t.name);
     }
@@ -352,6 +357,102 @@ test('stdio: tool call hits Apify-compatible endpoint with token and spend cap',
     const bad = await client.callTool({ name: 'hacker_news_extract', arguments: { searchQueries: ['x'], maxTotalChargeUsd: -5 } });
     assert.equal(bad.isError, true);
     assert.equal(seen.length, 1);
+  } finally {
+    await client.close();
+    server.close();
+  }
+});
+
+// ---- apify_usage ---------------------------------------------------------------
+
+const LIMITS_BODY = {
+  data: {
+    monthlyUsageCycle: { startAt: '2026-12-01T00:00:00.000Z', endAt: '2026-12-31T23:59:59.999Z' },
+    limits: { maxMonthlyUsageUsd: 5 },
+    current: { monthlyUsageUsd: 1.2345678 },
+  },
+};
+
+test('apify_usage: definition is complete and README lists it', () => {
+  assert.equal(USAGE_TOOL.name, 'apify_usage');
+  assert.match(USAGE_TOOL.description, /free/i);
+  assert.match(USAGE_TOOL.description, /maxTotalChargeUsd/);
+  assert.ok(README.includes('`apify_usage`'));
+  assert.ok(README.includes('6 tools'));
+});
+
+test('apify_usage: GET /users/me/limits with bearer auth, token not in URL', () => {
+  const { url, init } = buildUsageRequest({ token: 'tok_9' });
+  assert.equal(url, 'https://api.apify.com/v2/users/me/limits');
+  assert.equal(init.method, 'GET');
+  assert.equal(init.headers.Authorization, 'Bearer tok_9');
+  assert.ok(!url.includes('tok_9'));
+  assert.throws(() => buildUsageRequest({ token: '' }), /APIFY_TOKEN is not set/);
+});
+
+test('apify_usage: success returns a clean summary with remaining budget', async () => {
+  const f = fakeFetch(null, { body: JSON.stringify(LIMITS_BODY) });
+  const res = await callUsageTool({}, { env: { APIFY_TOKEN: 'tok' }, fetchImpl: f });
+  assert.ok(!res.isError, res.content[0].text);
+  const out = JSON.parse(res.content[0].text);
+  assert.equal(out.billingCycleStart, '2026-12-01T00:00:00.000Z');
+  assert.equal(out.billingCycleEnd, '2026-12-31T23:59:59.999Z');
+  assert.equal(out.monthlyUsageUsd, 1.234568);
+  assert.equal(out.maxMonthlyUsageUsd, 5);
+  assert.equal(out.remainingUsd, 3.765432);
+  assert.match(out.note, /maxTotalChargeUsd/);
+  assert.equal(f.calls.length, 1);
+  assert.equal(f.calls[0].init.headers.Authorization, 'Bearer tok');
+});
+
+test('apify_usage: remaining is clamped at 0 and missing fields become null', async () => {
+  const over = await getUsage(
+    { token: 't' },
+    fakeFetch(null, { body: JSON.stringify({ data: { limits: { maxMonthlyUsageUsd: 5 }, current: { monthlyUsageUsd: 6 } } }) }),
+  );
+  assert.equal(over.remainingUsd, 0);
+  const empty = await getUsage({ token: 't' }, fakeFetch(null, { body: JSON.stringify({ data: {} }) }));
+  assert.equal(empty.remainingUsd, null);
+  assert.equal(empty.billingCycleStart, null);
+});
+
+test('apify_usage: 401 returns a clean error result', async () => {
+  const f = fakeFetch(null, { status: 401, body: JSON.stringify({ error: { type: 'user-or-token-not-found', message: 'User was not found or authentication token is not valid' } }) });
+  const res = await callUsageTool({}, { env: { APIFY_TOKEN: 'bad' }, fetchImpl: f });
+  assert.equal(res.isError, true);
+  assert.match(res.content[0].text, /rejected the token \(401\)/);
+});
+
+test('apify_usage: missing token, other HTTP errors and network errors are clean errors', async () => {
+  const noTok = await callUsageTool({}, { env: {}, fetchImpl: fakeFetch() });
+  assert.equal(noTok.isError, true);
+  assert.match(noTok.content[0].text, /APIFY_TOKEN is not set/);
+  const e500 = await callUsageTool({}, { env: { APIFY_TOKEN: 't' }, fetchImpl: fakeFetch(null, { status: 500, body: 'boom' }) });
+  assert.equal(e500.isError, true);
+  assert.match(e500.content[0].text, /HTTP 500/);
+  const net = await callUsageTool({}, { env: { APIFY_TOKEN: 't' }, fetchImpl: async () => { throw new Error('offline'); } });
+  assert.equal(net.isError, true);
+  assert.match(net.content[0].text, /Network error.*offline/);
+});
+
+test('stdio: apify_usage round trip against a local Apify-compatible mock', async () => {
+  const seen = [];
+  const server = http.createServer((req, res) => {
+    seen.push({ method: req.method, url: req.url, auth: req.headers.authorization });
+    res.setHeader('content-type', 'application/json');
+    res.end(JSON.stringify(LIMITS_BODY));
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const { client, transport } = stdioClient({
+    APIFY_TOKEN: 'test-token',
+    FIELDGRID_APIFY_API_BASE: `http://127.0.0.1:${server.address().port}/v2`,
+  });
+  await client.connect(transport);
+  try {
+    const res = await client.callTool({ name: 'apify_usage', arguments: {} });
+    assert.ok(!res.isError, res.content[0].text);
+    assert.equal(JSON.parse(res.content[0].text).remainingUsd, 3.765432);
+    assert.deepEqual(seen, [{ method: 'GET', url: '/v2/users/me/limits', auth: 'Bearer test-token' }]);
   } finally {
     await client.close();
     server.close();

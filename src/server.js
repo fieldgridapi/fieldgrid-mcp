@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { commonShape, selectTools, storeUrlFor } from './tools.js';
+import { USAGE_TOOL, getUsage } from './usage.js';
 import {
   DEFAULT_MAX_ITEMS,
   DEFAULT_TIMEOUT_SECS,
@@ -47,6 +48,18 @@ export async function callTool(tool, args, { env = process.env, fetchImpl } = {}
   }
 }
 
+/** Execute apify_usage. Exported for tests: `env` and `fetchImpl` are injectable. */
+export async function callUsageTool(_args, { env = process.env, fetchImpl } = {}) {
+  try {
+    const token = env.APIFY_TOKEN?.trim();
+    if (!token) throw missingTokenError();
+    return asText(await getUsage({ token, defaultMaxChargeUsd: resolveDefaultMaxCharge(env) }, fetchImpl));
+  } catch (err) {
+    if (err instanceof FieldGridError) return asError(err.message);
+    return asError(`Unexpected error in ${USAGE_TOOL.name}: ${err?.message ?? err}. Catalogue: ${STORE_URL}`);
+  }
+}
+
 export function createServer({ env = process.env, fetchImpl } = {}) {
   const server = new McpServer(SERVER_INFO, {
     instructions:
@@ -73,12 +86,28 @@ export function createServer({ env = process.env, fetchImpl } = {}) {
       (args) => callTool(tool, args ?? {}, { env, fetchImpl }),
     );
   }
+  server.registerTool(
+    USAGE_TOOL.name,
+    {
+      title: USAGE_TOOL.title,
+      description: USAGE_TOOL.description,
+      inputSchema: USAGE_TOOL.shape,
+      annotations: {
+        title: USAGE_TOOL.title,
+        readOnlyHint: true, // reads account limits only; no Actor run, no charge
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: true,
+      },
+    },
+    (args) => callUsageTool(args ?? {}, { env, fetchImpl }),
+  );
   return server;
 }
 
 export async function main() {
   const server = createServer();
-  const toolCount = selectTools(process.env).length;
+  const toolCount = selectTools(process.env).length + 1; // + apify_usage
   await server.connect(new StdioServerTransport());
   // stdout is reserved for JSON-RPC; log to stderr only.
   console.error(

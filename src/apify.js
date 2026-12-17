@@ -86,7 +86,7 @@ export function buildRequest({
   };
 }
 
-async function readError(res) {
+export async function readError(res) {
   let text = '';
   try {
     text = await res.text();
