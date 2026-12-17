@@ -15,6 +15,8 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 
 1. Get a token: [console.apify.com/account/integrations](https://console.apify.com/account/integrations) (free account is enough).
 2. Add the server to your MCP client (`npx -y github:fieldgridapi/fieldgrid-mcp`, Node 18+) with `APIFY_TOKEN` set. Copy-paste configs below.
+> **npm 12+ note:** newer npm versions refuse to install from Git by default. If `npx -y github:fieldgridapi/fieldgrid-mcp` fails with "Fetching packages of type git have been disabled", use `npx -y --allow-git=all github:fieldgridapi/fieldgrid-mcp`, or clone the repo and run `npm install && node bin/fieldgrid-mcp.js`.
+
 3. Ask: *"Which Shopify apps does allbirds.com run, and what's their contact email?"* or *"Pull the 1-2 star Apple App Store reviews for Spotify in the US."*
 
 ## Tools
