@@ -1,0 +1,56 @@
+{
+  "name": "fieldgrid-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for FieldGrid web-data tools: Shopify store leads, Google Ads Transparency, App Store & Google Play reviews, Shopify App Store. Per-call spend caps.",
+  "type": "module",
+  "main": "./src/server.js",
+  "bin": {
+    "fieldgrid-mcp": "./bin/fieldgrid-mcp.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "smithery.yaml",
+    "glama.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node bin/fieldgrid-mcp.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "apify",
+    "apify-actors",
+    "scraping",
+    "web-scraping",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "windsurf",
+    "shopify",
+    "google-ads-transparency",
+    "app-store",
+    "google-play"
+  ],
+  "author": "FieldGrid",
+  "license": "MIT",
+  "homepage": "https://github.com/fieldgridapi/fieldgrid-mcp",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fieldgridapi/fieldgrid-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fieldgridapi/fieldgrid-mcp/issues"
+  }
+}

@@ -1,0 +1,27 @@
+# Smithery configuration: https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        description: Your Apify API token (https://console.apify.com/account/integrations). FieldGrid Actors run on your own Apify account.
+      defaultMaxChargeUsd:
+        type: number
+        default: 0.25
+        description: Default per-call spend cap in USD (maxTotalChargeUsd) when a tool call does not set one.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['bin/fieldgrid-mcp.js'],
+      env: {
+        APIFY_TOKEN: config.apifyToken,
+        FIELDGRID_DEFAULT_MAX_CHARGE_USD: String(config.defaultMaxChargeUsd ?? 0.25)
+      }
+    })
+  exampleConfig:
+    apifyToken: apify_api_xxxxxxxxxxxxxxxxxxxx
+    defaultMaxChargeUsd: 0.25
