@@ -127,6 +127,12 @@ Apify runs a hosted MCP server at `https://mcp.apify.com` that can expose any Ac
 
 The hosted server passes the full Actor input schema through; `fieldgrid-mcp` adds friendlier tool names, a default spend cap on every call and compact JSON summaries.
 
+## Glama listing
+
+[![fieldgridapi/fieldgrid-mcp MCP server](https://glama.ai/mcp/servers/fieldgridapi/fieldgrid-mcp/badges/score.svg)](https://glama.ai/mcp/servers/fieldgridapi/fieldgrid-mcp)
+
+FieldGrid MCP is listed on [Glama](https://glama.ai/mcp/servers/fieldgridapi/fieldgrid-mcp). There you can browse the server's tools, check its quality score, and try it online with [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Pricing
 
 FieldGrid Actors use Apify's pay-per-event model and you are billed by Apify to your own account. No subscription, no minimums. Prices (USD) at the time of writing; each Actor's Store page is the source of truth.
