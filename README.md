@@ -11,6 +11,22 @@ A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Cl
 - **Clean JSON summaries**: every result carries the Actor, item counts, the cap used and the items, trimmed to fit your model's context.
 - **Runs on your own Apify account** with your `APIFY_TOKEN`. No FieldGrid account, no proxy, no middleman. Apify's free plan includes monthly credits to try it.
 
+## Prefer a plain REST API? (no Apify account)
+
+The data behind the upcoming jobs, Y Combinator, Hacker News, Bluesky, Chrome Web Store and Substack tools is also available today as one REST API on RapidAPI: [FieldGrid Jobs & Startup Data](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data). No Apify account or MCP client needed, and the BASIC plan is free (100 requests/month).
+
+- **Jobs**: Greenhouse, Lever and Ashby postings in one normalized shape (`/v1/jobs`)
+- **YC companies** (`/v1/yc/companies`, `/v1/yc/company`) and **Hacker News** "Who is hiring?" posts parsed into company, role, location, remote and salary (`/v1/hn/hiring`, `/v1/hn/stories`)
+- **Bluesky** profiles, posts and search, **Chrome Web Store** extensions and reviews, **Substack** posts
+
+```bash
+curl -s "https://fieldgrid-jobs-startup-data.p.rapidapi.com/v1/jobs?ats=greenhouse&company=stripe&limit=3" \
+  -H "X-RapidAPI-Key: YOUR_RAPIDAPI_KEY" \
+  -H "X-RapidAPI-Host: fieldgrid-jobs-startup-data.p.rapidapi.com"
+```
+
+Paid plans start at $19/month (PRO, 10,000 requests). Subscribe or try the endpoints in the browser: [rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data).
+
 ## Quick start
 
 1. Get a token: [console.apify.com/account/integrations](https://console.apify.com/account/integrations) (free account is enough).
