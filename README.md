@@ -27,6 +27,14 @@ curl -s "https://fieldgrid-jobs-startup-data.p.rapidapi.com/v1/jobs?ats=greenhou
 
 Paid plans start at $19/month (PRO, 10,000 requests). Subscribe or try the endpoints in the browser: [rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data).
 
+There is a second REST API for app and e-commerce data: [FieldGrid App Reviews & Shopify Data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). It covers Shopify store profiles and products, Shopify App Store listings and reviews, and Apple App Store and Google Play app details, search and reviews. The BASIC plan is free (100 requests/month).
+
+```bash
+curl -s "https://fieldgrid-app-reviews-shopify-data.p.rapidapi.com/v1/shopify/store?domain=allbirds.com" \
+  -H "X-RapidAPI-Key: ***" \
+  -H "X-RapidAPI-Host: fieldgrid-app-reviews-shopify-data.p.rapidapi.com"
+```
+
 ## Quick start
 
 1. Get a token: [console.apify.com/account/integrations](https://console.apify.com/account/integrations) (free account is enough).
