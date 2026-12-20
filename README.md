@@ -35,6 +35,24 @@ curl -s "https://fieldgrid-app-reviews-shopify-data.p.rapidapi.com/v1/shopify/st
   -H "X-RapidAPI-Host: fieldgrid-app-reviews-shopify-data.p.rapidapi.com"
 ```
 
+If you only need one thing, there are two single-purpose listings with the same free BASIC plan (100 requests/month) and $19/month PRO (10,000 requests):
+
+- **Job postings only**: [Greenhouse, Lever & Ashby Jobs API](https://rapidapi.com/fieldgrid/api/greenhouse-lever-ashby-jobs-api), one normalized `/v1/jobs` endpoint.
+
+```bash
+curl -s "https://greenhouse-lever-ashby-jobs-api.p.rapidapi.com/v1/jobs?ats=greenhouse&company=stripe&limit=3" \
+  -H "X-RapidAPI-Key: ***" \
+  -H "X-RapidAPI-Host: greenhouse-lever-ashby-jobs-api.p.rapidapi.com"
+```
+
+- **Apple App Store reviews only**: [App Store Reviews & Ratings API](https://rapidapi.com/fieldgrid/api/app-store-reviews-ratings-api), with reviews, search and app details (`/v1/appstore/reviews`, `/v1/appstore/search`, `/v1/appstore/app`).
+
+```bash
+curl -s "https://app-store-reviews-ratings-api.p.rapidapi.com/v1/appstore/reviews?id=310633997&country=us" \
+  -H "X-RapidAPI-Key: ***" \
+  -H "X-RapidAPI-Host: app-store-reviews-ratings-api.p.rapidapi.com"
+```
+
 ## Quick start
 
 1. Get a token: [console.apify.com/account/integrations](https://console.apify.com/account/integrations) (free account is enough).
