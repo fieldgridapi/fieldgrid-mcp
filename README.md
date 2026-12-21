@@ -1,5 +1,7 @@
 # fieldgrid-mcp
 
+<!-- mcp-name: io.github.fieldgridapi/fieldgrid-mcp -->
+
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
 [![Apify](https://img.shields.io/badge/Apify-FieldGrid%20Actors-97D700.svg)](https://apify.com/fieldgrid)

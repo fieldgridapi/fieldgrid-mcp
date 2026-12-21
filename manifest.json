@@ -1,0 +1,86 @@
+{
+  "manifest_version": "0.3",
+  "name": "fieldgrid-mcp",
+  "display_name": "FieldGrid",
+  "version": "0.1.2",
+  "description": "Web data tools via Apify: Shopify store leads, Google Ads Transparency, App Store & Google Play reviews, Shopify App Store. Per-call spend caps.",
+  "long_description": "FieldGrid gives MCP clients direct access to the FieldGrid Actors on Apify: Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. Runs on your own Apify account with your API token. Every call has a hard spend cap (default $0.25) enforced by Apify.",
+  "author": {
+    "name": "FieldGrid",
+    "url": "https://github.com/fieldgridapi"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fieldgridapi/fieldgrid-mcp"
+  },
+  "homepage": "https://github.com/fieldgridapi/fieldgrid-mcp",
+  "documentation": "https://github.com/fieldgridapi/fieldgrid-mcp#readme",
+  "support": "https://github.com/fieldgridapi/fieldgrid-mcp/issues",
+  "license": "MIT",
+  "keywords": [
+    "apify",
+    "shopify",
+    "google-ads-transparency",
+    "app-store",
+    "google-play",
+    "scraping"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "bin/fieldgrid-mcp.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/fieldgrid-mcp.js"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "shopify_store_intel",
+      "description": "Shopify store intelligence and leads"
+    },
+    {
+      "name": "google_ads_transparency",
+      "description": "Google Ads Transparency Center advertiser and ad data"
+    },
+    {
+      "name": "shopify_app_store",
+      "description": "Shopify App Store apps, reviews and developers"
+    },
+    {
+      "name": "apple_app_store_reviews",
+      "description": "Apple App Store app profiles and reviews"
+    },
+    {
+      "name": "google_play_store",
+      "description": "Google Play app details and reviews"
+    },
+    {
+      "name": "apify_usage",
+      "description": "Check Apify monthly usage and remaining budget (free)"
+    }
+  ],
+  "user_config": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Your Apify API token (apify.com > Settings > Integrations). Runs are billed to your own Apify account.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18"
+    }
+  }
+}

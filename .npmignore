@@ -1,3 +1,7 @@
 test
 .env
 Dockerfile
+*.mcpb
+manifest.json
+.mcpbignore
+.github

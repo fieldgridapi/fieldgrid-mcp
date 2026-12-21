@@ -1,0 +1,10 @@
+.git
+.github
+test
+.env
+*.mcpb
+Dockerfile
+smithery.yaml
+glama.json
+.npmignore
+.mcpbignore
