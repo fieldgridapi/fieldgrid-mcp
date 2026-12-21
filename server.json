@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.fieldgridapi/fieldgrid-mcp",
+  "title": "FieldGrid",
+  "description": "Web data tools via Apify: Shopify leads, Google Ads Transparency, app reviews. Spend caps.",
+  "version": "0.1.2",
+  "repository": {
+    "url": "https://github.com/fieldgridapi/fieldgrid-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/fieldgridapi/fieldgrid-mcp",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/fieldgridapi/fieldgrid-mcp/releases/download/v0.1.2/fieldgrid-mcp-0.1.2.mcpb",
+      "fileSha256": "a3c52759b4298352d8b2bacc76ccb199ca5e117bbb47a0e6a323da820bba2e7c",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Your Apify API token",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
