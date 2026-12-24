@@ -6,6 +6,8 @@
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
 [![Apify](https://img.shields.io/badge/Apify-FieldGrid%20Actors-97D700.svg)](https://apify.com/fieldgrid)
 
+**Key-free remote MCP: App Store/Play reviews, Shopify, YC, ATS jobs, HN hiring (10 tools)** at `https://fg-api.viewcourier.com/mcp`, plus a local Apify-backed server.
+
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude Desktop, Cursor, Windsurf, Claude Code, Hermes and any other MCP client direct access to the [FieldGrid Actors on Apify](https://apify.com/fieldgrid): Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. More tools are coming.
 
 ## Remote server (no API key)

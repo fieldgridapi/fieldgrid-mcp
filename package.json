@@ -1,8 +1,8 @@
 {
   "name": "fieldgrid-mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "mcpName": "io.github.fieldgridapi/fieldgrid-mcp",
-  "description": "MCP server for FieldGrid web-data tools: Shopify store leads, Google Ads Transparency, App Store & Google Play reviews, Shopify App Store. Per-call spend caps.",
+  "description": "FieldGrid MCP: key-free remote endpoint (App Store/Play reviews, Shopify, YC, ATS jobs, HN hiring; 10 tools) plus a local Apify-backed server with spend caps.",
   "type": "module",
   "main": "./src/server.js",
   "bin": {
