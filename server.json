@@ -3,17 +3,20 @@
   "name": "io.github.fieldgridapi/fieldgrid-mcp",
   "title": "FieldGrid",
   "description": "Web data tools via Apify: Shopify leads, Google Ads Transparency, app reviews. Spend caps.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "repository": {
     "url": "https://github.com/fieldgridapi/fieldgrid-mcp",
     "source": "github"
   },
   "websiteUrl": "https://github.com/fieldgridapi/fieldgrid-mcp",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://fg-api.viewcourier.com/mcp" }
+  ],
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/fieldgridapi/fieldgrid-mcp/releases/download/v0.1.2/fieldgrid-mcp-0.1.2.mcpb",
-      "fileSha256": "a3c52759b4298352d8b2bacc76ccb199ca5e117bbb47a0e6a323da820bba2e7c",
+      "identifier": "https://github.com/fieldgridapi/fieldgrid-mcp/releases/download/v0.1.3/fieldgrid-mcp-0.1.3.mcpb",
+      "fileSha256": "517f4718f10cfabff81e0247a7b563c4ab2fd9b560de24d18e22559438d3316b",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

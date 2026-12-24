@@ -8,6 +8,22 @@
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude Desktop, Cursor, Windsurf, Claude Code, Hermes and any other MCP client direct access to the [FieldGrid Actors on Apify](https://apify.com/fieldgrid): Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. More tools are coming.
 
+## Remote server (no API key)
+
+A hosted, key-less MCP server is available over Streamable HTTP at **https://fg-api.viewcourier.com/mcp**. Nothing to install and no Apify account. It covers Apple App Store and Google Play apps and reviews, Shopify stores and Shopify App Store apps, Greenhouse/Lever/Ashby jobs, Y Combinator companies and Hacker News "Who is hiring" (10 tools).
+
+```bash
+# Claude Code
+claude mcp add --transport http fieldgrid https://fg-api.viewcourier.com/mcp
+```
+
+```json
+// Cursor (~/.cursor/mcp.json) and other clients that take a URL
+{ "mcpServers": { "fieldgrid": { "url": "https://fg-api.viewcourier.com/mcp" } } }
+```
+
+The free tier is **50 tool calls per day per IP** (plus a shared daily cap across all users). For higher volume use the REST APIs on RapidAPI: [jobs, YC and Hacker News](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data) and [app reviews and Shopify data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). The Apify-backed local server below is for Actor-based tools (Shopify leads, Google Ads Transparency) with your own `APIFY_TOKEN`.
+
 - **6 tools**: 5 backed by live, pay-per-event Apify Actors (you only pay for the data you get) plus a free `apify_usage` budget check.
 - **Hard spend cap on every call**: `maxTotalChargeUsd` defaults to **$0.25** and is enforced by Apify, so an agent cannot run up a bill.
 - **Clean JSON summaries**: every result carries the Actor, item counts, the cap used and the items, trimmed to fit your model's context.

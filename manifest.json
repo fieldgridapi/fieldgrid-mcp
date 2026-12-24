@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "fieldgrid-mcp",
   "display_name": "FieldGrid",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Web data tools via Apify: Shopify store leads, Google Ads Transparency, App Store & Google Play reviews, Shopify App Store. Per-call spend caps.",
   "long_description": "FieldGrid gives MCP clients direct access to the FieldGrid Actors on Apify: Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. Runs on your own Apify account with your API token. Every call has a hard spend cap (default $0.25) enforced by Apify.",
   "author": {
