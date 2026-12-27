@@ -1,8 +1,8 @@
 {
   "name": "fieldgrid-mcp",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "mcpName": "io.github.fieldgridapi/fieldgrid-mcp",
-  "description": "FieldGrid MCP: key-free remote endpoint (App Store/Play reviews, Shopify, YC, ATS jobs, HN hiring; 10 tools) plus a local Apify-backed server with spend caps.",
+  "description": "FieldGrid MCP: key-free remote endpoint (App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN; 18 tools) plus a local Apify-backed server with spend caps.",
   "type": "module",
   "main": "./src/server.js",
   "bin": {

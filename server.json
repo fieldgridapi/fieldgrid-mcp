@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.fieldgridapi/fieldgrid-mcp",
   "title": "FieldGrid",
-  "description": "Key-free remote MCP: App Store/Play reviews, Shopify, YC, ATS jobs, HN hiring (10 tools)",
-  "version": "0.1.4",
+  "description": "Key-free remote MCP: App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS, HN (18 tools)",
+  "version": "0.1.5",
   "repository": {
     "url": "https://github.com/fieldgridapi/fieldgrid-mcp",
     "source": "github"
@@ -15,8 +15,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/fieldgridapi/fieldgrid-mcp/releases/download/v0.1.4/fieldgrid-mcp-0.1.4.mcpb",
-      "fileSha256": "24bd9481838f60891bc376689ef9488eeab4794280f56224a39a6dda882be3e3",
+      "identifier": "https://github.com/fieldgridapi/fieldgrid-mcp/releases/download/v0.1.5/fieldgrid-mcp-0.1.5.mcpb",
+      "fileSha256": "4c0274d4a846a85094b682e723bc4363bb8ab404c8ff4b3fc8e1fb12f5eaf0c2",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         {

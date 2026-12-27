@@ -6,13 +6,13 @@
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
 [![Apify](https://img.shields.io/badge/Apify-FieldGrid%20Actors-97D700.svg)](https://apify.com/fieldgrid)
 
-**Key-free remote MCP: App Store/Play reviews, Shopify, YC, ATS jobs, HN hiring (10 tools)** at `https://fg-api.viewcourier.com/mcp`, plus a local Apify-backed server.
+**Key-free remote MCP: App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (18 tools)** at `https://fg-api.viewcourier.com/mcp`, plus a local Apify-backed server.
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude Desktop, Cursor, Windsurf, Claude Code, Hermes and any other MCP client direct access to the [FieldGrid Actors on Apify](https://apify.com/fieldgrid): Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. More tools are coming.
 
 ## Remote server (no API key)
 
-A hosted, key-less MCP server is available over Streamable HTTP at **https://fg-api.viewcourier.com/mcp**. Nothing to install and no Apify account. It covers Apple App Store and Google Play apps and reviews, Shopify stores and Shopify App Store apps, Greenhouse/Lever/Ashby jobs, Y Combinator companies and Hacker News "Who is hiring" (10 tools).
+A hosted, key-less MCP server is available over Streamable HTTP at **https://fg-api.viewcourier.com/mcp**. Nothing to install and no Apify account. It exposes **18 read-only tools**: Apple App Store (`app_store_reviews`, `app_store_app`, `app_store_search`), Google Play (`google_play_app`, `google_play_reviews`, `google_play_search`), Shopify (`shopify_store`, `shopify_app_store_app`, `shopify_app_store_reviews`, `shopify_app_store_search`), Chrome Web Store (`chrome_extension`, `chrome_reviews`), Bluesky (`bluesky_search`), Greenhouse/Lever/Ashby jobs (`ats_jobs`), Y Combinator (`yc_companies`, `yc_company`), and Hacker News (`hn_stories`, `hn_hiring`).
 
 ```bash
 # Claude Code
