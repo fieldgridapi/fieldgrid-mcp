@@ -1,0 +1,10 @@
+{
+  "name": "fieldgrid",
+  "version": "0.1.5",
+  "description": "18 live read-only web data tools: App Store, Google Play, Shopify, Chrome Web Store, ATS jobs, Y Combinator, Hacker News & Bluesky (key-free remote MCP)",
+  "mcpServers": {
+    "fieldgrid": {
+      "httpUrl": "https://fg-api.viewcourier.com/mcp"
+    }
+  }
+}
