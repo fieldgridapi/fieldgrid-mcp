@@ -24,7 +24,7 @@ claude mcp add --transport http fieldgrid https://fg-api.viewcourier.com/mcp
 { "mcpServers": { "fieldgrid": { "url": "https://fg-api.viewcourier.com/mcp" } } }
 ```
 
-The free tier is **50 tool calls per day per IP** (plus a shared daily cap across all users). For higher volume use the REST APIs on RapidAPI: [jobs, YC and Hacker News](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data) and [app reviews and Shopify data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). The Apify-backed local server below is for Actor-based tools (Shopify leads, Google Ads Transparency) with your own `APIFY_TOKEN`.
+The free tier is **50 tool calls per day per IP** (plus a shared daily cap across all users). For higher volume inside MCP or direct REST, upgrade to **FieldGrid Pro ($19/mo, 10,000 calls/month, instant API key)** at [fieldgrid-mcp.pages.dev](https://fieldgrid-mcp.pages.dev/#pricing) — pass your key via `Authorization: Bearer YOUR_KEY` or `?api_key=YOUR_KEY` (for Claude.ai custom connectors). Also available on RapidAPI: [jobs, YC and Hacker News](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data) and [app reviews and Shopify data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). The Apify-backed local server below is for Actor-based tools (Shopify leads, Google Ads Transparency) with your own `APIFY_TOKEN`.
 
 - **6 tools**: 5 backed by live, pay-per-event Apify Actors (you only pay for the data you get) plus a free `apify_usage` budget check.
 - **Hard spend cap on every call**: `maxTotalChargeUsd` defaults to **$0.25** and is enforced by Apify, so an agent cannot run up a bill.
