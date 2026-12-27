@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "fieldgrid-mcp",
   "display_name": "FieldGrid",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Key-free remote MCP: App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (18 tools). Local Apify-backed server also included.",
   "long_description": "A key-free hosted endpoint is available at https://fg-api.viewcourier.com/mcp (Streamable HTTP, 18 tools, free 50 calls/IP/day): Apple App Store and Google Play apps, search and reviews; Shopify stores and Shopify App Store apps, search and reviews; Chrome Web Store extensions and reviews; Bluesky post search; Greenhouse/Lever/Ashby jobs; Y Combinator companies and profiles; and Hacker News stories and Who is hiring. This bundle is the local server: FieldGrid gives MCP clients direct access to the FieldGrid Actors on Apify: Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. Runs on your own Apify account with your API token. Every call has a hard spend cap (default $0.25) enforced by Apify.",
   "author": {
@@ -13,8 +13,8 @@
     "type": "git",
     "url": "https://github.com/fieldgridapi/fieldgrid-mcp"
   },
-  "homepage": "https://github.com/fieldgridapi/fieldgrid-mcp",
-  "documentation": "https://github.com/fieldgridapi/fieldgrid-mcp#readme",
+  "homepage": "https://fieldgrid-mcp.pages.dev",
+  "documentation": "https://fieldgrid-mcp.pages.dev",
   "support": "https://github.com/fieldgridapi/fieldgrid-mcp/issues",
   "license": "MIT",
   "keywords": [

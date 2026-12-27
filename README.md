@@ -4,9 +4,10 @@
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
+[![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=FieldGrid&connectorUrl=https%3A%2F%2Ffg-api.viewcourier.com%2Fmcp)
 [![Apify](https://img.shields.io/badge/Apify-FieldGrid%20Actors-97D700.svg)](https://apify.com/fieldgrid)
 
-**Key-free remote MCP: App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (18 tools)** at `https://fg-api.viewcourier.com/mcp`, plus a local Apify-backed server.
+**Key-free remote MCP: App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (18 tools)** at `https://fg-api.viewcourier.com/mcp` ([docs & Pro $19/mo](https://fieldgrid-mcp.pages.dev)), plus a local Apify-backed server.
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude Desktop, Cursor, Windsurf, Claude Code, Hermes and any other MCP client direct access to the [FieldGrid Actors on Apify](https://apify.com/fieldgrid): Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. More tools are coming.
 

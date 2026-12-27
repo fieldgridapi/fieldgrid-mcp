@@ -1,6 +1,6 @@
 {
   "name": "fieldgrid-mcp",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "mcpName": "io.github.fieldgridapi/fieldgrid-mcp",
   "description": "FieldGrid MCP: key-free remote endpoint (App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN; 18 tools) plus a local Apify-backed server with spend caps.",
   "type": "module",
@@ -42,7 +42,7 @@
   ],
   "author": "FieldGrid",
   "license": "MIT",
-  "homepage": "https://github.com/fieldgridapi/fieldgrid-mcp",
+  "homepage": "https://fieldgrid-mcp.pages.dev",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^4.6.7"
