@@ -237,6 +237,13 @@ npm test        # unit tests + a stdio JSON-RPC round trip (initialize, tools/li
 npm start       # stdio server
 ```
 
+## Support & Privacy
+
+- **Live Playground & Docs**: [fieldgrid-mcp.pages.dev](https://fieldgrid-mcp.pages.dev) · [Interactive Playground](https://fieldgrid-mcp.pages.dev/playground)
+- **Support**: Open an issue on [GitHub Issues](https://github.com/fieldgridapi/fieldgrid-mcp/issues)
+- **Privacy Policy**: [fieldgrid-mcp.pages.dev/privacy](https://fieldgrid-mcp.pages.dev/privacy)
+- **Terms**: [fieldgrid-mcp.pages.dev/terms](https://fieldgrid-mcp.pages.dev/terms)
+
 ## License
 
 [MIT](LICENSE) (c) 2026 FieldGrid. Actors and Store pages: [apify.com/fieldgrid](https://apify.com/fieldgrid).
