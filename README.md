@@ -7,6 +7,8 @@
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=FieldGrid&connectorUrl=https%3A%2F%2Ffg-api.viewcourier.com%2Fmcp)
 [![Live Playground](https://img.shields.io/badge/Try_Live-Playground-38bdf8.svg)](https://fieldgrid-mcp.pages.dev/playground)
 [![Apify](https://img.shields.io/badge/Apify-FieldGrid%20Actors-97D700.svg)](https://apify.com/fieldgrid)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd)
+
 
 **Key-free remote MCP: App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (18 tools)** at `https://fg-api.viewcourier.com/mcp` ([try all 18 tools live](https://fieldgrid-mcp.pages.dev/playground) · [docs & Pro $19/mo](https://fieldgrid-mcp.pages.dev)), plus a local Apify-backed server.
 
