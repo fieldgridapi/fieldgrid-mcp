@@ -1,0 +1,15 @@
+{
+  "name": "fieldgrid",
+  "owner": {
+    "name": "FieldGrid",
+    "url": "https://fieldgrid-mcp.pages.dev"
+  },
+  "plugins": [
+    {
+      "name": "fieldgrid",
+      "source": "./",
+      "description": "18 live read-only web data tools via key-free remote MCP: App Store, Google Play, Shopify, Greenhouse/Lever/Ashby jobs, Chrome Web Store, YC, HN, and Bluesky.",
+      "version": "0.1.6"
+    }
+  ]
+}

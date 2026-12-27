@@ -1,0 +1,24 @@
+{
+  "name": "fieldgrid",
+  "version": "0.1.6",
+  "description": "18 live read-only web data tools via key-free remote MCP: Apple App Store, Google Play, Shopify, ATS jobs (Greenhouse/Lever/Ashby), Chrome Web Store, Y Combinator, Hacker News, and Bluesky.",
+  "author": {
+    "name": "FieldGrid",
+    "url": "https://fieldgrid-mcp.pages.dev"
+  },
+  "homepage": "https://fieldgrid-mcp.pages.dev",
+  "repository": "https://github.com/fieldgridapi/fieldgrid-mcp",
+  "license": "MIT",
+  "mcpServers": ".mcp.json",
+  "keywords": [
+    "mcp",
+    "app-store",
+    "google-play",
+    "shopify",
+    "jobs",
+    "chrome-web-store",
+    "ycombinator",
+    "hacker-news",
+    "bluesky"
+  ]
+}
