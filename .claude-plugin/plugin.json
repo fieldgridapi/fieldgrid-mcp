@@ -9,5 +9,5 @@
   "homepage": "https://fieldgrid-mcp.pages.dev",
   "repository": "https://github.com/fieldgridapi/fieldgrid-mcp",
   "license": "MIT",
-  "mcpServers": "../.mcp.json"
+  "mcpServers": "./.mcp.json"
 }
