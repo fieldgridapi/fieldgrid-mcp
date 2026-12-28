@@ -38,7 +38,7 @@ The free tier is **50 tool calls per day per IP** (plus a shared daily cap acros
 
 ## Agent Skills (Claude Code, Codex, Cursor, Gemini CLI)
 
-This repository also ships 3 [Agent Skills](https://agentskills.io/) (`SKILL.md` playbooks) under `skills/` that teach coding agents when and how to call FieldGrid's 18 remote tools:
+This repository also ships 3 [Agent Skills](https://agentskills.io/) (`SKILL.md` playbooks) under `skills/` — and the remote MCP server (`https://fg-api.viewcourier.com/mcp`) serves all 3 natively via **Skills over MCP** (MCP `2026-07-28` / `io.modelcontextprotocol/skills`, `server/discover`, `skills/list`, `skills/get`, `resources/read`) alongside 3 MCP workflow prompts (`competitor_app_review_audit`, `startup_hiring_signals`, `shopify_store_intel`):
 
 - [`skills/fieldgrid-web-data`](skills/fieldgrid-web-data/SKILL.md) — full routing guide across all 18 read-only web data tools
 - [`skills/app-store-review-intelligence`](skills/app-store-review-intelligence/SKILL.md) — competitive review mining for Apple App Store, Google Play, Chrome Web Store & Shopify App Store
