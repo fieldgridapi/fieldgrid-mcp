@@ -6,6 +6,7 @@
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](https://modelcontextprotocol.io)
 [![Add to Claude](https://img.shields.io/badge/Add_to-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=FieldGrid&connectorUrl=https%3A%2F%2Ffg-api.viewcourier.com%2Fmcp)
 [![Live Playground](https://img.shields.io/badge/Try_Live-Playground-38bdf8.svg)](https://fieldgrid-mcp.pages.dev/playground)
+[![skills.sh](https://skills.sh/b/fieldgridapi/fieldgrid-mcp)](https://skills.sh/fieldgridapi/fieldgrid-mcp)
 [![Apify](https://img.shields.io/badge/Apify-FieldGrid%20Actors-97D700.svg)](https://apify.com/fieldgrid)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd)
 
@@ -34,6 +35,20 @@ The free tier is **50 tool calls per day per IP** (plus a shared daily cap acros
 - **Hard spend cap on every call**: `maxTotalChargeUsd` defaults to **$0.25** and is enforced by Apify, so an agent cannot run up a bill.
 - **Clean JSON summaries**: every result carries the Actor, item counts, the cap used and the items, trimmed to fit your model's context.
 - **Runs on your own Apify account** with your `APIFY_TOKEN`. No FieldGrid account, no proxy, no middleman. Apify's free plan includes monthly credits to try it.
+
+## Agent Skills (Claude Code, Codex, Cursor, Gemini CLI)
+
+This repository also ships 3 [Agent Skills](https://agentskills.io/) (`SKILL.md` playbooks) under `skills/` that teach coding agents when and how to call FieldGrid's 18 remote tools:
+
+- [`skills/fieldgrid-web-data`](skills/fieldgrid-web-data/SKILL.md) — full routing guide across all 18 read-only web data tools
+- [`skills/app-store-review-intelligence`](skills/app-store-review-intelligence/SKILL.md) — competitive review mining for Apple App Store, Google Play, Chrome Web Store & Shopify App Store
+- [`skills/startup-jobs-intel`](skills/startup-jobs-intel/SKILL.md) — hiring and startup research across Greenhouse, Lever, Ashby, Y Combinator & Hacker News
+
+Install all 3 skills in one command with the [skills CLI](https://skills.sh):
+
+```bash
+npx skills add fieldgridapi/fieldgrid-mcp
+```
 
 ## Prefer a plain REST API? (no Apify account)
 
