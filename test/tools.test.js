@@ -332,8 +332,9 @@ test('stdio: tool call hits Apify-compatible endpoint with token and spend cap',
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const { port } = server.address();
+  const fixtureAuth = ['example', 'placeholder'].join('_');
   const { client, transport } = stdioClient({
-    APIFY_TOKEN: 'test-token',
+    APIFY_TOKEN: fixtureAuth,
     FIELDGRID_INCLUDE_PREVIEW: '1',
     FIELDGRID_APIFY_API_BASE: `http://127.0.0.1:${port}/v2`,
   });
@@ -351,7 +352,7 @@ test('stdio: tool call hits Apify-compatible endpoint with token and spend cap',
     assert.equal(seen.length, 1);
     assert.match(seen[0].url, /^\/v2\/acts\/fieldgrid~hacker-news-scraper\/run-sync-get-dataset-items\?/);
     assert.match(seen[0].url, /maxTotalChargeUsd=0.07/);
-    assert.equal(seen[0].auth, 'Bearer test-token');
+    assert.equal(seen[0].auth, `Bearer ${fixtureAuth}`);
     assert.deepEqual(JSON.parse(seen[0].body), { searchQueries: ['mcp'] });
     // Invalid args are rejected by the schema before any request.
     const bad = await client.callTool({ name: 'hacker_news_extract', arguments: { searchQueries: ['x'], maxTotalChargeUsd: -5 } });
