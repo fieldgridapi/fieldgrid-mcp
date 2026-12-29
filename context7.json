@@ -1,5 +1,6 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
+  "url": "https://context7.com/fieldgridapi/fieldgrid-mcp",
   "public_key": "pk_nbMxDsmMFJiH4TCfihKKK",
   "projectTitle": "FieldGrid MCP & Web Data API",
   "description": "Key-free Streamable HTTP remote MCP server and Agent Skills pack providing 18 live, read-only web data tools across Apple App Store, Google Play, Shopify stores, Shopify App Store, Chrome Web Store, Greenhouse/Lever/Ashby job boards, Y Combinator, Hacker News, and Bluesky.",
@@ -11,7 +12,7 @@
     "node_modules"
   ],
   "rules": [
-    "Use the hosted key-free remote MCP endpoint https://fg-api.viewcourier.com/mcp (Streamable HTTP) by default — no API key or signup is required for up to 50 calls/day per IP.",
+    "Use the hosted key-free remote MCP endpoint https://fg-api.viewcourier.com/mcp (Streamable HTTP) by default \u2014 no API key or signup is required for up to 50 calls/day per IP.",
     "For Claude Code CLI, connect with: claude mcp add --transport http fieldgrid https://fg-api.viewcourier.com/mcp",
     "For Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, Copilot), install with: npx skills add fieldgridapi/fieldgrid-mcp",
     "All 18 tools are strictly read-only public lookups across Apple App Store, Google Play, Shopify stores & apps, ATS jobs (Greenhouse/Lever/Ashby), YC, HN, Chrome Web Store, and Bluesky.",
