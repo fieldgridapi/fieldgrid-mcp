@@ -20,6 +20,6 @@ Include a clear description of the issue, reproduction steps, and affected compo
 
 ## Security Model
 
-- All 18 remote MCP tools are read-only (`readOnlyHint: true`, `destructiveHint: false`) and query public web endpoints only.
+- All 20 remote MCP tools are read-only (`readOnlyHint: true`, `destructiveHint: false`) and query public web endpoints only.
 - No API key is required for the free remote MCP tier (50 requests/IP/day). Optional Pro keys (`Authorization: Bearer ...`) are transmitted over HTTPS only and never logged.
 - Local stdio mode reads `APIFY_TOKEN` from environment variables and enforces per-call `maxTotalChargeUsd` spend caps.

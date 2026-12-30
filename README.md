@@ -11,13 +11,13 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd)
 
 
-**Key-free remote MCP: App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (18 tools)** at `https://fg-api.viewcourier.com/mcp` ([try all 18 tools live](https://fieldgrid-mcp.pages.dev/playground) · [docs & Pro $19/mo](https://fieldgrid-mcp.pages.dev)), plus a local Apify-backed server.
+**Key-free remote MCP: Google Ads Transparency, App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (20 tools)** at `https://fg-api.viewcourier.com/mcp` ([try all 20 tools live](https://fieldgrid-mcp.pages.dev/playground) · [docs & Pro $19/mo](https://fieldgrid-mcp.pages.dev)), plus a local Apify-backed server.
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude Desktop, Cursor, Windsurf, Claude Code, Hermes and any other MCP client direct access to the [FieldGrid Actors on Apify](https://apify.com/fieldgrid): Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. More tools are coming.
 
 ## Remote server (no API key)
 
-A hosted, key-less MCP server is available over Streamable HTTP at **https://fg-api.viewcourier.com/mcp**. Nothing to install and no Apify account. It exposes **18 read-only tools**: Apple App Store (`app_store_reviews`, `app_store_app`, `app_store_search`), Google Play (`google_play_app`, `google_play_reviews`, `google_play_search`), Shopify (`shopify_store`, `shopify_app_store_app`, `shopify_app_store_reviews`, `shopify_app_store_search`), Chrome Web Store (`chrome_extension`, `chrome_reviews`), Bluesky (`bluesky_search`), Greenhouse/Lever/Ashby jobs (`ats_jobs`), Y Combinator (`yc_companies`, `yc_company`), and Hacker News (`hn_stories`, `hn_hiring`).
+A hosted, key-less MCP server is available over Streamable HTTP at **https://fg-api.viewcourier.com/mcp**. Nothing to install and no Apify account. It exposes **20 read-only tools**: Google Ads Transparency Center (`google_ads_search`, `google_ads_advertisers`), Apple App Store (`app_store_reviews`, `app_store_app`, `app_store_search`), Google Play (`google_play_app`, `google_play_reviews`, `google_play_search`), Shopify (`shopify_store`, `shopify_app_store_app`, `shopify_app_store_reviews`, `shopify_app_store_search`), Chrome Web Store (`chrome_extension`, `chrome_reviews`), Bluesky (`bluesky_search`), Greenhouse/Lever/Ashby jobs (`ats_jobs`), Y Combinator (`yc_companies`, `yc_company`), and Hacker News (`hn_stories`, `hn_hiring`).
 
 ```bash
 # Claude Code
@@ -40,7 +40,7 @@ The free tier is **50 tool calls per day per IP** (plus a shared daily cap acros
 
 This repository also ships 3 [Agent Skills](https://agentskills.io/) (`SKILL.md` playbooks) under `skills/` — and the remote MCP server (`https://fg-api.viewcourier.com/mcp`) serves all 3 natively via **Skills over MCP** (MCP `2026-07-28` / `io.modelcontextprotocol/skills`, `server/discover`, `skills/list`, `skills/get`, `resources/read`) alongside 3 MCP workflow prompts (`competitor_app_review_audit`, `startup_hiring_signals`, `shopify_store_intel`):
 
-- [`skills/fieldgrid-web-data`](skills/fieldgrid-web-data/SKILL.md) — full routing guide across all 18 read-only web data tools
+- [`skills/fieldgrid-web-data`](skills/fieldgrid-web-data/SKILL.md) — full routing guide across all 20 read-only web data tools
 - [`skills/app-store-review-intelligence`](skills/app-store-review-intelligence/SKILL.md) — competitive review mining for Apple App Store, Google Play, Chrome Web Store & Shopify App Store
 - [`skills/startup-jobs-intel`](skills/startup-jobs-intel/SKILL.md) — hiring and startup research across Greenhouse, Lever, Ashby, Y Combinator & Hacker News
 
@@ -95,8 +95,8 @@ curl -s "https://app-store-reviews-ratings-api.p.rapidapi.com/v1/appstore/review
 ## Quick start
 
 1. Get a token: [console.apify.com/account/integrations](https://console.apify.com/account/integrations) (free account is enough).
-2. Add the server to your MCP client (`npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.7`, Node 18+) with `APIFY_TOKEN` set. Copy-paste configs below.
-> **npm 12+ note:** newer npm versions refuse to install from Git by default. If `npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.7` fails with "Fetching packages of type git have been disabled", use `npx -y --allow-git=all github:fieldgridapi/fieldgrid-mcp#v0.1.7`, or clone the repo and run `npm install && node bin/fieldgrid-mcp.js`.
+2. Add the server to your MCP client (`npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.8`, Node 18+) with `APIFY_TOKEN` set. Copy-paste configs below.
+> **npm 12+ note:** newer npm versions refuse to install from Git by default. If `npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.8` fails with "Fetching packages of type git have been disabled", use `npx -y --allow-git=all github:fieldgridapi/fieldgrid-mcp#v0.1.8`, or clone the repo and run `npm install && node bin/fieldgrid-mcp.js`.
 
 3. Ask: *"Which Shopify apps does allbirds.com run, and what's their contact email?"* or *"Pull the 1-2 star Apple App Store reviews for Spotify in the US."*
 
@@ -134,7 +134,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
   "mcpServers": {
     "fieldgrid": {
       "command": "npx",
-      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"],
+      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.8"],
       "env": { "APIFY_TOKEN": "your_apify_token" }
     }
   }
@@ -150,7 +150,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
   "mcpServers": {
     "fieldgrid": {
       "command": "npx",
-      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"],
+      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.8"],
       "env": { "APIFY_TOKEN": "your_apify_token" }
     }
   }
@@ -160,7 +160,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
 ### Claude Code
 
 ```bash
-claude mcp add fieldgrid -e APIFY_TOKEN=your_apify_token -- npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.7
+claude mcp add fieldgrid -e APIFY_TOKEN=your_apify_token -- npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.8
 ```
 
 ### Windsurf
@@ -172,7 +172,7 @@ claude mcp add fieldgrid -e APIFY_TOKEN=your_apify_token -- npx -y github:fieldg
   "mcpServers": {
     "fieldgrid": {
       "command": "npx",
-      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"],
+      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.8"],
       "env": { "APIFY_TOKEN": "your_apify_token" }
     }
   }
@@ -187,7 +187,7 @@ Add to `~/.hermes/config.yaml`, then restart Hermes:
 mcp_servers:
   fieldgrid:
     command: npx
-    args: ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"]
+    args: ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.8"]
     env:
       APIFY_TOKEN: your_apify_token
 ```

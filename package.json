@@ -1,8 +1,8 @@
 {
   "name": "fieldgrid-mcp",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "mcpName": "io.github.fieldgridapi/fieldgrid-mcp",
-  "description": "FieldGrid MCP: key-free remote endpoint (18 live web data tools + native Skills over MCP & 3 workflow prompts) plus a local Apify-backed server with spend caps.",
+  "description": "FieldGrid MCP: key-free remote endpoint (20 live web data tools + native Skills over MCP & 3 workflow prompts) plus a local Apify-backed server with spend caps.",
   "type": "module",
   "main": "./src/server.js",
   "bin": {
