@@ -29,7 +29,7 @@ claude mcp add --transport http fieldgrid https://fg-api.viewcourier.com/mcp
 { "mcpServers": { "fieldgrid": { "url": "https://fg-api.viewcourier.com/mcp" } } }
 ```
 
-The free tier is **50 tool calls per day per IP** (plus a shared daily cap across all users). For higher volume inside MCP or direct REST, upgrade to **FieldGrid Pro ($19/mo, 10,000 calls/month, instant API key)** at [fieldgrid-mcp.pages.dev](https://fieldgrid-mcp.pages.dev/#pricing) — pass your key via `Authorization: Bearer YOUR_KEY` or `?api_key=YOUR_KEY` (for Claude.ai custom connectors). Also available on RapidAPI: [jobs, YC and Hacker News](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data) and [app reviews and Shopify data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). The Apify-backed local server below is for Actor-based tools (Shopify leads, Google Ads Transparency) with your own `APIFY_TOKEN`.
+The free tier is **50 tool calls per day per IP** (plus a shared daily cap across all users). For higher volume inside MCP or direct REST, upgrade to **FieldGrid Pro ($19/mo, 10,000 calls/month, instant API key)** at [fieldgrid-mcp.pages.dev](https://fieldgrid-mcp.pages.dev/#pricing) — pass your key via the `Authorization: Bearer <KEY>` HTTP header (never in URL query strings). Also available on RapidAPI: [jobs, YC and Hacker News](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data) and [app reviews and Shopify data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). The Apify-backed local server below is for Actor-based tools (Shopify leads, Google Ads Transparency) with your own `APIFY_TOKEN`.
 
 - **6 tools**: 5 backed by live, pay-per-event Apify Actors (you only pay for the data you get) plus a free `apify_usage` budget check.
 - **Hard spend cap on every call**: `maxTotalChargeUsd` defaults to **$0.25** and is enforced by Apify, so an agent cannot run up a bill.
@@ -95,8 +95,8 @@ curl -s "https://app-store-reviews-ratings-api.p.rapidapi.com/v1/appstore/review
 ## Quick start
 
 1. Get a token: [console.apify.com/account/integrations](https://console.apify.com/account/integrations) (free account is enough).
-2. Add the server to your MCP client (`npx -y github:fieldgridapi/fieldgrid-mcp`, Node 18+) with `APIFY_TOKEN` set. Copy-paste configs below.
-> **npm 12+ note:** newer npm versions refuse to install from Git by default. If `npx -y github:fieldgridapi/fieldgrid-mcp` fails with "Fetching packages of type git have been disabled", use `npx -y --allow-git=all github:fieldgridapi/fieldgrid-mcp`, or clone the repo and run `npm install && node bin/fieldgrid-mcp.js`.
+2. Add the server to your MCP client (`npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.7`, Node 18+) with `APIFY_TOKEN` set. Copy-paste configs below.
+> **npm 12+ note:** newer npm versions refuse to install from Git by default. If `npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.7` fails with "Fetching packages of type git have been disabled", use `npx -y --allow-git=all github:fieldgridapi/fieldgrid-mcp#v0.1.7`, or clone the repo and run `npm install && node bin/fieldgrid-mcp.js`.
 
 3. Ask: *"Which Shopify apps does allbirds.com run, and what's their contact email?"* or *"Pull the 1-2 star Apple App Store reviews for Spotify in the US."*
 
@@ -134,7 +134,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
   "mcpServers": {
     "fieldgrid": {
       "command": "npx",
-      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp"],
+      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"],
       "env": { "APIFY_TOKEN": "your_apify_token" }
     }
   }
@@ -150,7 +150,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
   "mcpServers": {
     "fieldgrid": {
       "command": "npx",
-      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp"],
+      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"],
       "env": { "APIFY_TOKEN": "your_apify_token" }
     }
   }
@@ -160,7 +160,7 @@ Edit `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/
 ### Claude Code
 
 ```bash
-claude mcp add fieldgrid -e APIFY_TOKEN=your_apify_token -- npx -y github:fieldgridapi/fieldgrid-mcp
+claude mcp add fieldgrid -e APIFY_TOKEN=your_apify_token -- npx -y github:fieldgridapi/fieldgrid-mcp#v0.1.7
 ```
 
 ### Windsurf
@@ -172,7 +172,7 @@ claude mcp add fieldgrid -e APIFY_TOKEN=your_apify_token -- npx -y github:fieldg
   "mcpServers": {
     "fieldgrid": {
       "command": "npx",
-      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp"],
+      "args": ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"],
       "env": { "APIFY_TOKEN": "your_apify_token" }
     }
   }
@@ -187,7 +187,7 @@ Add to `~/.hermes/config.yaml`, then restart Hermes:
 mcp_servers:
   fieldgrid:
     command: npx
-    args: ["-y", "github:fieldgridapi/fieldgrid-mcp"]
+    args: ["-y", "github:fieldgridapi/fieldgrid-mcp#v0.1.7"]
     env:
       APIFY_TOKEN: your_apify_token
 ```
