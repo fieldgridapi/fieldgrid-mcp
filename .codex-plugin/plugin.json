@@ -31,6 +31,8 @@
     "longDescription": "Query live public web data directly from Codex without API keys or browser automation. Includes 18 read-only Streamable HTTP MCP tools and 3 Agent Skills covering Apple App Store & Google Play reviews, Shopify stores & App Store reviews, Greenhouse/Lever/Ashby ATS job boards, Chrome Web Store extensions, Y Combinator companies, Hacker News stories & hiring threads, and Bluesky posts. Free tier includes 50 calls/day; optional Pro key ($19/mo) raises quota to 10,000 calls/month.",
     "developerName": "FieldGrid",
     "category": "Developer Tools",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png",
     "capabilities": [
       "Read"
     ],
