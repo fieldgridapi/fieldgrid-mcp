@@ -1,16 +1,16 @@
 ---
 name: fieldgrid-web-data
-description: Query live public web data across Apple App Store, Google Play, Shopify stores, Shopify App Store, Chrome Web Store, Greenhouse/Lever/Ashby job boards, Y Combinator, Hacker News, and Bluesky via FieldGrid's key-free remote MCP server. Use when researching competitors, mining app or extension reviews, checking company hiring boards, analyzing Shopify stores, or pulling structured startup and social data.
+description: Query live public web data across Google Ads Transparency Center, Apple App Store, Google Play, Shopify stores, Shopify App Store, Chrome Web Store, Greenhouse/Lever/Ashby job boards, Y Combinator, Hacker News, and Bluesky via FieldGrid's key-free remote MCP server. Use when researching competitors, checking active Google Ads creatives, mining app or extension reviews, checking company hiring boards, analyzing Shopify stores, or pulling structured startup and social data.
 license: MIT
 metadata:
   author: fieldgridapi
-  version: "1.0"
+  version: "1.1"
   homepage: https://fieldgrid-mcp.pages.dev
 ---
 
-# FieldGrid Web Data (18 Live Read-Only Tools)
+# FieldGrid Web Data (20 Live Read-Only Tools)
 
-FieldGrid exposes 18 live, strictly read-only public web data tools over Streamable HTTP MCP at `https://fg-api.viewcourier.com/mcp` with no signup or API key required (free tier: 50 calls/day per IP; Pro $19/mo for 10,000 calls/month at https://fieldgrid-mcp.pages.dev/#pricing).
+FieldGrid exposes 20 live, strictly read-only public web data tools over Streamable HTTP MCP at `https://fg-api.viewcourier.com/mcp` with no signup or API key required (free tier: 50 calls/day per IP; Pro $19/mo for 10,000 calls/month at https://fieldgrid-mcp.pages.dev/#pricing).
 
 ## Connect the MCP server (one-time)
 
@@ -34,6 +34,8 @@ curl -sS -X POST "https://fg-api.viewcourier.com/mcp" \
 
 | Need | Tool | Required args |
 |---|---|---|
+| Google Ads creatives | `google_ads_search` | `target` (domain e.g. `shopify.com` or `AR...` ID); opt: `region`, `format`, `limit` |
+| Google Ads advertisers | `google_ads_advertisers` | `q` (brand or domain); opt: `limit` |
 | iOS app reviews | `app_store_reviews` | `id` (numeric ID or URL); opt: `country`, `sort`, `limit` |
 | iOS app metadata | `app_store_app` | `id`; opt: `country` |
 | Search iOS apps | `app_store_search` | `q`; opt: `country`, `limit` |

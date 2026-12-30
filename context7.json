@@ -3,7 +3,7 @@
   "url": "https://context7.com/fieldgridapi/fieldgrid-mcp",
   "public_key": "pk_nbMxDsmMFJiH4TCfihKKK",
   "projectTitle": "FieldGrid MCP & Web Data API",
-  "description": "Key-free Streamable HTTP remote MCP server and Agent Skills pack providing 18 live, read-only web data tools across Apple App Store, Google Play, Shopify stores, Shopify App Store, Chrome Web Store, Greenhouse/Lever/Ashby job boards, Y Combinator, Hacker News, and Bluesky.",
+  "description": "Key-free Streamable HTTP remote MCP server and Agent Skills pack providing 20 live, read-only web data tools across Google Ads Transparency Center, Apple App Store, Google Play, Shopify stores, Shopify App Store, Chrome Web Store, Greenhouse/Lever/Ashby job boards, Y Combinator, Hacker News, and Bluesky.",
   "folders": [
     "skills"
   ],
@@ -15,7 +15,7 @@
     "Use the hosted key-free remote MCP endpoint https://fg-api.viewcourier.com/mcp (Streamable HTTP) by default \u2014 no API key or signup is required for up to 50 calls/day per IP.",
     "For Claude Code CLI, connect with: claude mcp add --transport http fieldgrid https://fg-api.viewcourier.com/mcp",
     "For Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, Copilot), install with: npx skills add fieldgridapi/fieldgrid-mcp",
-    "All 18 tools are strictly read-only public lookups across Apple App Store, Google Play, Shopify stores & apps, ATS jobs (Greenhouse/Lever/Ashby), YC, HN, Chrome Web Store, and Bluesky.",
+    "All 20 tools are strictly read-only public lookups across Google Ads Transparency, Apple App Store, Google Play, Shopify stores & apps, ATS jobs (Greenhouse/Lever/Ashby), YC, HN, Chrome Web Store, and Bluesky.",
     "Pro tier ($19/month for 10,000 calls/month across MCP and /v1/* REST endpoints) uses Authorization: Bearer <KEY> or ?api_key=<KEY>; sign up and test live in browser at https://fieldgrid-mcp.pages.dev/playground."
   ]
 }
