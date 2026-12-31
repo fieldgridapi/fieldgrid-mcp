@@ -7,9 +7,8 @@ FieldGrid provides a hosted, key-free Streamable HTTP MCP server with 20 read-on
 - **Transport:** `streamable-http` (`http`)
 - **URL:** `https://fg-api.viewcourier.com/mcp`
 - **Free tier:** 50 tool calls/day per IP, no signup or credentials required.
-- **Pro tier ($19/mo, 10,000 calls/mo):** https://fieldgrid-mcp.pages.dev/#pricing
-  - Header auth: `Authorization: Bearer <YOUR_API_KEY>`
-  - URL auth (for clients without custom headers): `https://fg-api.viewcourier.com/mcp?api_key=<YOUR_API_KEY>`
+- **Paid tiers (instant MCP + REST API key):** **$9 one-time Credit Pack** (5,000 lifetime calls, never expires, no subscription) or **Pro $19/mo** (10,000 calls/mo) at https://fieldgrid-mcp.pages.dev/#pricing
+  - Header auth: `Authorization: Bearer <YOUR_API_KEY>` (never put API keys in URL query strings)
 
 ### Client Configurations
 

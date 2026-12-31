@@ -11,7 +11,7 @@
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd/badge.svg)](https://www.tensorblock.co/mcp/servers/github-fieldgridapi-fieldgrid-mcp-094b68fd)
 
 
-**Key-free remote MCP: Google Ads Transparency, App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (20 tools)** at `https://fg-api.viewcourier.com/mcp` ([try all 20 tools live](https://fieldgrid-mcp.pages.dev/playground) · [docs & Pro $19/mo](https://fieldgrid-mcp.pages.dev)), plus a local Apify-backed server.
+**Key-free remote MCP: Google Ads Transparency, App Store/Play, Shopify, Chrome Web Store, Bluesky, YC, ATS jobs, HN (20 tools)** at `https://fg-api.viewcourier.com/mcp` ([try all 20 tools live](https://fieldgrid-mcp.pages.dev/playground) · [$9 one-time Credit Pack or $19/mo Pro](https://fieldgrid-mcp.pages.dev/#pricing)), plus a local Apify-backed server.
 
 A [Model Context Protocol](https://modelcontextprotocol.io) server that gives Claude Desktop, Cursor, Windsurf, Claude Code, Hermes and any other MCP client direct access to the [FieldGrid Actors on Apify](https://apify.com/fieldgrid): Shopify store leads, Google Ads Transparency, Shopify App Store, Apple App Store and Google Play data. More tools are coming.
 
@@ -29,7 +29,7 @@ claude mcp add --transport http fieldgrid https://fg-api.viewcourier.com/mcp
 { "mcpServers": { "fieldgrid": { "url": "https://fg-api.viewcourier.com/mcp" } } }
 ```
 
-The free tier is **50 tool calls per day per IP** (plus a shared daily cap across all users). For higher volume inside MCP or direct REST, upgrade to **FieldGrid Pro ($19/mo, 10,000 calls/month, instant API key)** at [fieldgrid-mcp.pages.dev](https://fieldgrid-mcp.pages.dev/#pricing) — pass your key via the `Authorization: Bearer <KEY>` HTTP header (never in URL query strings). Also available on RapidAPI: [jobs, YC and Hacker News](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data) and [app reviews and Shopify data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). The Apify-backed local server below is for Actor-based tools (Shopify leads, Google Ads Transparency) with your own `APIFY_TOKEN`.
+The free tier is **50 tool calls per day per IP** (plus a shared daily cap across all users). For higher volume inside MCP or direct REST, get an instant API key at [fieldgrid-mcp.pages.dev/#pricing](https://fieldgrid-mcp.pages.dev/#pricing) — either the **$9 one-time Credit Pack** (5,000 calls, never expires, no subscription) or **FieldGrid Pro ($19/mo, 10,000 calls/month)** — and pass it via the `Authorization: Bearer <KEY>` HTTP header (never in URL query strings). Also available on RapidAPI: [Google Ads Transparency](https://rapidapi.com/fieldgrid/api/google-ads-transparency-api11), [jobs, YC and Hacker News](https://rapidapi.com/fieldgrid/api/fieldgrid-jobs-startup-data), and [app reviews and Shopify data](https://rapidapi.com/fieldgrid/api/fieldgrid-app-reviews-shopify-data). The Apify-backed local server below is for Actor-based tools (Shopify leads, Google Ads Transparency) with your own `APIFY_TOKEN`.
 
 - **6 tools**: 5 backed by live, pay-per-event Apify Actors (you only pay for the data you get) plus a free `apify_usage` budget check.
 - **Hard spend cap on every call**: `maxTotalChargeUsd` defaults to **$0.25** and is enforced by Apify, so an agent cannot run up a bill.

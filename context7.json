@@ -16,6 +16,6 @@
     "For Claude Code CLI, connect with: claude mcp add --transport http fieldgrid https://fg-api.viewcourier.com/mcp",
     "For Agent Skills (Claude Code, Codex, Cursor, Gemini CLI, Copilot), install with: npx skills add fieldgridapi/fieldgrid-mcp",
     "All 20 tools are strictly read-only public lookups across Google Ads Transparency, Apple App Store, Google Play, Shopify stores & apps, ATS jobs (Greenhouse/Lever/Ashby), YC, HN, Chrome Web Store, and Bluesky.",
-    "Pro tier ($19/month for 10,000 calls/month across MCP and /v1/* REST endpoints) uses Authorization: Bearer <KEY> or ?api_key=<KEY>; sign up and test live in browser at https://fieldgrid-mcp.pages.dev/playground."
+    "Paid tiers ($9 one-time 5,000-call Credit Pack with no subscription, or $19/mo Pro for 10,000 calls/mo across MCP and /v1/* REST) use the Authorization: Bearer <KEY> HTTP header; test all 20 tools live at https://fieldgrid-mcp.pages.dev/playground."
   ]
 }
