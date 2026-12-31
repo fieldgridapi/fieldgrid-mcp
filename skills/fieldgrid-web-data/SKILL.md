@@ -10,7 +10,7 @@ metadata:
 
 # FieldGrid Web Data (20 Live Read-Only Tools)
 
-FieldGrid exposes 20 live, strictly read-only public web data tools over Streamable HTTP MCP at `https://fg-api.viewcourier.com/mcp` with no signup or API key required (free tier: 50 calls/day per IP; paid instant keys: $9 one-time 5,000-call Credit Pack with no subscription or $19/mo Pro for 10,000 calls/mo at https://fieldgrid-mcp.pages.dev/#pricing).
+FieldGrid exposes 20 live, strictly read-only public web data tools over Streamable HTTP MCP at `https://fg-api.viewcourier.com/mcp` with no signup or API key required (free tier: 15 calls/day per IP; paid instant keys: $9 one-time 5,000-call Credit Pack with no subscription or $19/mo Pro for 10,000 calls/mo at https://fieldgrid-mcp.pages.dev/#pricing).
 
 ## Connect the MCP server (one-time)
 

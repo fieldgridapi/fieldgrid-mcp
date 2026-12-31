@@ -44,4 +44,4 @@ curl -sS -X POST "https://fg-api.viewcourier.com/mcp" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"yc_companies","arguments":{"query":"developer tools","hiring":true,"limit":10}}}'
 ```
 
-Free tier: 50 calls/day per IP, zero signup. For automated lead pipelines (10,000 calls/month across MCP + direct `/v1/*` REST API), see https://fieldgrid-mcp.pages.dev/#pricing.
+Free tier: 15 calls/day per IP, zero signup. For automated lead pipelines ($9 one-time 5,000-call Credit Pack or $19/mo Pro 10,000 calls/month across MCP + direct `/v1/*` REST API), see https://fieldgrid-mcp.pages.dev/#pricing.
