@@ -49,4 +49,4 @@ curl -sS -X POST "https://fg-api.viewcourier.com/mcp" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"google_play_reviews","arguments":{"id":"com.whatsapp","sort":"newest","country":"us","limit":10}}}'
 ```
 
-Free tier: 50 calls/day per IP, zero signup. For batch multi-country or multi-app audits (10,000 calls/month across MCP + REST), see https://fieldgrid-mcp.pages.dev/#pricing.
+Free tier: 15 calls/day per IP, zero signup. For batch multi-country or multi-app audits ($9 one-time 5,000-call Credit Pack or $19/mo Pro 10,000 calls/month across MCP + REST), see https://fieldgrid-mcp.pages.dev/#pricing.
